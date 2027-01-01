@@ -2,32 +2,6 @@
   max-width: 760px;
 }
 
-.filters {
-  display: flex;
-  gap: 4px;
-  margin-bottom: 16px;
-}
-
-.filters button {
-  height: 32px;
-  padding: 0 12px;
-  border: 0;
-  border-radius: 999px;
-  background: none;
-  color: var(--muted);
-  font-size: 14px;
-  font-weight: 500;
-}
-
-.filters button:hover {
-  color: var(--text);
-}
-
-.filters button[aria-pressed="true"] {
-  background: var(--accent-soft);
-  color: var(--accent);
-}
-
 .requests {
   display: grid;
   gap: 16px;

@@ -6,6 +6,89 @@ const $ = (id) => document.getElementById(id);
 const form = $("form");
 const submit = $("submit");
 const sent = $("sent");
+const viewButtons = document.querySelectorAll("[data-view]");
+
+let items = [];
+let loaded = false;
+// "new" or "list".
+let view = "new";
+// Whether the form was just sent, and so is replaced by a confirmation.
+let submitted = false;
+
+function show(next) {
+  view = next;
+  form.hidden = view !== "new" || submitted;
+  sent.hidden = view !== "new" || !submitted;
+  $("requests").hidden = view !== "list";
+  for (const each of viewButtons) {
+    each.setAttribute("aria-pressed", String(each.dataset.view === view));
+  }
+}
+
+const details = (...parts) => make("p", "", parts.filter(Boolean).join(" · "));
+
+function drawItem(item) {
+  const row = make("li");
+  const head = make("div", "list-head");
+  const status = statusOf(item);
+
+  head.append(
+    make("h2", "", item.campaign || "Untitled"),
+    make("span", `status ${status.toLowerCase()}`, status),
+  );
+  row.append(
+    head,
+    details(
+      item.requester,
+      `Submitted ${dayText(item.sbd_created_at)}`,
+      status !== "Pending" &&
+        item.decided &&
+        `${status} ${dayText(item.decided)}`,
+    ),
+    details(
+      item.launch && `Launches ${dayText(item.launch)}`,
+      item.budget == null ? "No budget" : money(item.budget),
+    ),
+  );
+  if (status === "Declined" && item.note) {
+    row.append(make("p", "reason", `Reason: ${item.note}`));
+  }
+  return row;
+}
+
+function render() {
+  const newest = [...items].sort((a, b) =>
+    b.sbd_created_at.localeCompare(a.sbd_created_at),
+  );
+
+  $("list").replaceChildren(...newest.map(drawItem));
+  $("empty").textContent = loaded ? "No requests yet." : "Loading…";
+  $("empty").hidden = items.length > 0;
+}
+
+async function load() {
+  try {
+    items = await readAll(requests);
+    loaded = true;
+    render();
+  } catch (error) {
+    if (!loaded) $("empty").textContent = error.message;
+  }
+}
+
+// Decisions, and requests added elsewhere.
+function applyChange(change) {
+  if (change.type === "reset") {
+    load();
+    return;
+  }
+  if (change.type === "delete") {
+    items = items.filter((each) => each.sbd_row_id !== change.id);
+  } else {
+    upsert(items, change.row);
+  }
+  render();
+}
 
 // "YYYY-MM-DD", or "" for none.
 const dates = { launch: "", end: "" };
@@ -141,10 +224,11 @@ form.addEventListener("submit", async (event) => {
   $("save-error").textContent = "";
   try {
     // No status: that's the approvals app's to set, and empty is pending.
-    await requests.insert(values);
+    upsert(items, await requests.insert(values));
+    render();
     $("sent-name").textContent = values.campaign;
-    form.hidden = true;
-    sent.hidden = false;
+    submitted = true;
+    show(view);
     sent.focus();
   } catch (error) {
     $("save-error").textContent = error.message;
@@ -153,7 +237,7 @@ form.addEventListener("submit", async (event) => {
   submit.textContent = "Submit request";
 });
 
-$("again").addEventListener("click", () => {
+function startNew() {
   const requester = form.elements.requester.value;
 
   form.reset();
@@ -162,14 +246,29 @@ $("again").addEventListener("click", () => {
     dates[name] = "";
     drawDate(name);
   }
-  sent.hidden = true;
-  form.hidden = false;
+  submitted = false;
+  show("new");
   form.elements.campaign.focus();
+}
+
+$("again").addEventListener("click", startNew);
+$("view").addEventListener("click", () => {
+  startNew();
+  show("list");
+  document.querySelector('[data-view="list"]').focus();
 });
+
+for (const each of viewButtons) {
+  each.addEventListener("click", () => {
+    if (each.dataset.view === "new" && submitted) startNew();
+    else show(each.dataset.view);
+  });
+}
 
 function unavailable(message) {
   $("notice").textContent = message;
   $("notice").hidden = false;
+  $("empty").textContent = "No requests to show.";
 }
 
 async function start() {
@@ -193,7 +292,10 @@ async function start() {
     submit.disabled = false;
   } catch (error) {
     unavailable(error.message);
+    return;
   }
+  await load();
+  requests.subscribe(applyChange);
 }
 
 if (window.stackboard) start();

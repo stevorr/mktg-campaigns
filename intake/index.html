@@ -17,6 +17,15 @@
 
       <p id="notice" class="notice" role="alert" hidden></p>
 
+      <div class="filters" role="group" aria-label="Show">
+        <button type="button" data-view="new" aria-pressed="true">
+          New request
+        </button>
+        <button type="button" data-view="list" aria-pressed="false">
+          Requests
+        </button>
+      </div>
+
       <form id="form" class="card form" autocomplete="off" novalidate>
         <div class="field wide">
           <label for="campaign">Campaign name</label>
@@ -153,12 +162,21 @@
         </div>
         <h2>Request submitted</h2>
         <p id="sent-name"></p>
-        <button id="again" type="button" class="button">New request</button>
+        <div class="sent-actions">
+          <button id="again" type="button" class="button">New request</button>
+          <button id="view" type="button" class="button">View requests</button>
+        </div>
+      </section>
+
+      <section id="requests" class="card" aria-label="Requests" hidden>
+        <ul id="list" class="list"></ul>
+        <p id="empty" class="list-empty">Loading…</p>
       </section>
     </main>
 
     <script src="../shared/popover.js"></script>
     <script src="../shared/date-picker.js"></script>
+    <script src="../shared/requests.js"></script>
     <script src="app.js"></script>
   </body>
 </html>

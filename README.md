@@ -3,15 +3,15 @@
 Two Stackboard apps that share one table. Plain HTML, CSS and JavaScript, with
 no build step.
 
-| Folder                    | App                                    | Entry file             |
-| ------------------------- | -------------------------------------- | ---------------------- |
-| [`intake/`](intake)       | A form to request a marketing campaign | `intake/index.html`    |
-| [`approvals/`](approvals) | Approves or declines each request      | `approvals/index.html` |
+| Folder                    | App                                                           | Entry file             |
+| ------------------------- | ------------------------------------------------------------- | ---------------------- |
+| [`intake/`](intake)       | Requests a campaign, and shows past requests and their status | `intake/index.html`    |
+| [`approvals/`](approvals) | Approves or declines each request                             | `approvals/index.html` |
 
 The intake app makes the table, `campaign-requests`, with
 `stackboard.create()`. The approvals app opens the same table by its ID, with
 `stackboard.table()`, and new requests show up in it live. [`shared/`](shared)
-holds the styles and the calendar.
+holds the styles, the calendar and the code both apps use.
 
 ## Setting it up
 
@@ -33,3 +33,10 @@ edit the permissions of `status`, `note` and `decided`: choose Specific users,
 groups or apps, and add the approvals app.
 
 The intake app never sets those fields. A request with no `status` is pending.
+
+## Who sees which requests
+
+On its own, the intake app lists every request to everyone who can open it. To
+show users only their own, go to the table's page and turn on Row-level
+security for the intake app, under Share, Linked apps, with Own rows (Pro plan
+and up). Leave it off for the approvals app, which needs them all.

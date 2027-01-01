@@ -17,23 +17,6 @@ const drafts = new Map();
 // Each request's card, by row ID, redrawn only when it changes.
 const cards = new Map();
 
-const money = (amount) =>
-  (amount ?? 0).toLocaleString("en-US", {
-    style: "currency",
-    currency: "USD",
-    minimumFractionDigits: Number.isInteger(amount ?? 0) ? 0 : 2,
-  });
-
-// A date alone is that day everywhere; one with a time is the day it was here.
-function dayText(value) {
-  if (!value) return "";
-
-  return new Date(value).toLocaleDateString(undefined, {
-    dateStyle: "medium",
-    timeZone: value.length === 10 ? "UTC" : undefined,
-  });
-}
-
 function isPast(value) {
   const now = new Date();
   const today = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
@@ -41,18 +24,7 @@ function isPast(value) {
   return !!value && Date.parse(value.slice(0, 10)) < today;
 }
 
-const statusOf = (item) =>
-  ["Approved", "Declined"].includes(item.status) ? item.status : "Pending";
-
 const draftOf = (item) => drafts.get(item.sbd_row_id) ?? {};
-
-function make(tag, className, text) {
-  const element = document.createElement(tag);
-
-  if (className) element.className = className;
-  if (text !== undefined) element.textContent = text;
-  return element;
-}
 
 function button(text, onclick, className = "button") {
   const element = make("button", className, text);
@@ -279,14 +251,6 @@ function render() {
   }
 }
 
-function upsert(row) {
-  const at = items.findIndex((each) => each.sbd_row_id === row.sbd_row_id);
-
-  if (at < 0) items.push(row);
-  // The event for an older change can arrive after a newer answer.
-  else if (row.sbd_updated_at >= items[at].sbd_updated_at) items[at] = row;
-}
-
 const decision = (status, note) => ({
   status,
   note,
@@ -306,12 +270,12 @@ async function decide(item, values) {
 
     drafts.delete(id);
     cards.delete(id);
-    upsert(row);
+    upsert(items, row);
     render();
   } catch (error) {
     // Show it as it is now, next to why it wasn't saved.
     try {
-      upsert(await requests.get(id));
+      upsert(items, await requests.get(id));
     } catch {
       // What's shown stays.
     }
@@ -326,20 +290,7 @@ function showNotice(message) {
 
 async function load() {
   try {
-    const rows = [];
-
-    // A read returns at most 1,000.
-    for (let page = 1; ; page += 1) {
-      const found = await requests.rows({
-        sort: "sbd_created_at",
-        limit: 1000,
-        page,
-      });
-
-      rows.push(...found);
-      if (found.length < 1000) break;
-    }
-    items = rows;
+    items = await readAll(requests);
     loaded = true;
     showNotice("");
     render();
@@ -361,7 +312,7 @@ function applyChange(change) {
     drafts.delete(change.id);
     cards.delete(change.id);
   } else {
-    upsert(change.row);
+    upsert(items, change.row);
   }
   render();
 }

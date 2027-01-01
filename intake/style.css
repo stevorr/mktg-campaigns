@@ -139,7 +139,84 @@
   overflow-wrap: anywhere;
 }
 
+.sent-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+
+/* Requests */
+
+.list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.list li {
+  padding: 16px 24px;
+  overflow-wrap: anywhere;
+}
+
+.list li + li {
+  border-top: 1px solid var(--border);
+}
+
+.list-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.list h2 {
+  min-width: 0;
+}
+
+.list p {
+  margin-top: 4px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.list .reason {
+  color: var(--text);
+  white-space: pre-wrap;
+}
+
+.status {
+  flex: 0 0 auto;
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: var(--hover);
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 20px;
+}
+
+.status.approved {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.status.declined {
+  background: var(--danger-soft);
+  color: var(--danger);
+}
+
+.list-empty {
+  padding: 48px 16px;
+  color: var(--muted);
+  text-align: center;
+}
+
 @media (max-width: 560px) {
+  .list li {
+    padding: 16px;
+  }
+
   .form {
     grid-template-columns: 1fr;
     padding: 16px;
