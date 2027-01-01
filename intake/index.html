@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Campaign request</title>
+    <meta name="description" content="Request a new marketing campaign." />
+    <link rel="stylesheet" href="../shared/theme.css" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="page intake">
+      <header class="page-header">
+        <h1>Campaign request</h1>
+        <p>Request a new marketing campaign.</p>
+      </header>
+
+      <p id="notice" class="notice" role="alert" hidden></p>
+
+      <form id="form" class="card form" autocomplete="off" novalidate>
+        <div class="field wide">
+          <label for="campaign">Campaign name</label>
+          <input id="campaign" name="campaign" class="input" maxlength="120" />
+        </div>
+
+        <div class="field">
+          <label for="requester">Your name</label>
+          <input
+            id="requester"
+            name="requester"
+            class="input"
+            maxlength="80"
+            autocomplete="name"
+          />
+        </div>
+
+        <div class="field">
+          <label for="goal">Goal</label>
+          <select id="goal" name="goal" class="input">
+            <option value="">Choose a goal</option>
+            <option>Brand awareness</option>
+            <option>Lead generation</option>
+            <option>Product launch</option>
+            <option>Event promotion</option>
+            <option>Customer retention</option>
+          </select>
+        </div>
+
+        <div class="field wide">
+          <label for="audience">Target audience</label>
+          <input
+            id="audience"
+            name="audience"
+            class="input"
+            maxlength="200"
+            placeholder="Such as IT managers at mid-size companies"
+          />
+        </div>
+
+        <fieldset id="channels" class="field wide" tabindex="-1">
+          <legend>Channels</legend>
+          <div class="channels">
+            <label
+              ><input type="checkbox" name="channels" value="Email" /><span
+                >Email</span
+              ></label
+            >
+            <label
+              ><input type="checkbox" name="channels" value="Social" /><span
+                >Social</span
+              ></label
+            >
+            <label
+              ><input type="checkbox" name="channels" value="Paid ads" /><span
+                >Paid ads</span
+              ></label
+            >
+            <label
+              ><input type="checkbox" name="channels" value="Website" /><span
+                >Website</span
+              ></label
+            >
+            <label
+              ><input type="checkbox" name="channels" value="Events" /><span
+                >Events</span
+              ></label
+            >
+            <label
+              ><input type="checkbox" name="channels" value="Print" /><span
+                >Print</span
+              ></label
+            >
+          </div>
+        </fieldset>
+
+        <div class="field wide">
+          <label for="budget">Budget (USD)</label>
+          <input
+            id="budget"
+            name="budget"
+            class="input"
+            inputmode="decimal"
+            placeholder="5,000"
+          />
+        </div>
+
+        <div class="field">
+          <span id="launch-label" class="label">Launch date</span>
+          <button id="launch" type="button" class="input date"></button>
+        </div>
+
+        <div class="field">
+          <span id="end-label" class="label"
+            >End date <small>Optional</small></span
+          >
+          <button id="end" type="button" class="input date"></button>
+        </div>
+
+        <div class="field wide">
+          <label for="brief">Brief</label>
+          <textarea
+            id="brief"
+            name="brief"
+            class="input"
+            maxlength="4000"
+            placeholder="The message, the offer and what success looks like"
+          ></textarea>
+        </div>
+
+        <div class="field wide">
+          <label for="link">Link to materials <small>Optional</small></label>
+          <input
+            id="link"
+            name="link"
+            class="input"
+            type="url"
+            maxlength="1000"
+            placeholder="https://"
+          />
+        </div>
+
+        <div class="form-actions wide">
+          <p id="save-error" class="error-line" role="alert"></p>
+          <button id="submit" type="submit" class="button primary" disabled>
+            Submit request
+          </button>
+        </div>
+      </form>
+
+      <section id="sent" class="card sent" tabindex="-1" hidden>
+        <div class="sent-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>
+        </div>
+        <h2>Request submitted</h2>
+        <p id="sent-name"></p>
+        <button id="again" type="button" class="button">New request</button>
+      </section>
+    </main>
+
+    <script src="../shared/popover.js"></script>
+    <script src="../shared/date-picker.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>

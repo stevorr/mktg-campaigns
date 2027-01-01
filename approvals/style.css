@@ -1,0 +1,163 @@
+.approvals {
+  max-width: 760px;
+}
+
+.filters {
+  display: flex;
+  gap: 4px;
+  margin-bottom: 16px;
+}
+
+.filters button {
+  height: 32px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.filters button:hover {
+  color: var(--text);
+}
+
+.filters button[aria-pressed="true"] {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.requests {
+  display: grid;
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.requests:empty {
+  display: none;
+}
+
+.request {
+  min-width: 0;
+  padding: 20px;
+  overflow-wrap: anywhere;
+}
+
+.request-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.request-head > div {
+  min-width: 0;
+}
+
+.request-by {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.request-budget {
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 24px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px 16px;
+  margin: 16px 0;
+}
+
+.facts dt {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 20px;
+}
+
+.facts dd {
+  margin: 0;
+}
+
+.late {
+  color: var(--danger);
+}
+
+.brief {
+  white-space: pre-wrap;
+}
+
+.materials {
+  display: inline-block;
+  margin-top: 8px;
+  color: var(--accent);
+}
+
+.request-foot {
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+}
+
+.request-foot .error-line {
+  margin-bottom: 8px;
+}
+
+.request-foot label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+}
+
+.request-foot textarea.input {
+  min-height: 80px;
+  margin-bottom: 12px;
+}
+
+.actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.decision {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.decision strong {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.decision .declined {
+  color: var(--danger);
+}
+
+.decision-note {
+  color: var(--muted);
+  white-space: pre-wrap;
+}
+
+.empty {
+  padding: 48px 16px;
+  color: var(--muted);
+  text-align: center;
+}
+
+@media (max-width: 560px) {
+  .request {
+    padding: 16px;
+  }
+}
