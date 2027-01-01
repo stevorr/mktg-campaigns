@@ -5,174 +5,294 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Campaign request</title>
     <meta name="description" content="Request a new marketing campaign." />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..700&family=Geist:wght@400..600&display=swap"
+    />
     <link rel="stylesheet" href="../shared/theme.css" />
     <link rel="stylesheet" href="style.css" />
+    <script src="theme.js"></script>
   </head>
   <body>
-    <main class="page intake">
-      <header class="page-header">
+    <div class="shell">
+      <header class="top">
         <h1>Campaign request</h1>
-        <p>Request a new marketing campaign.</p>
+        <div class="tabs" role="group" aria-label="Show">
+          <button type="button" data-view="new" aria-pressed="true">
+            New request
+          </button>
+          <button type="button" data-view="list" aria-pressed="false">
+            Requests<span id="count" hidden></span>
+          </button>
+        </div>
+        <div class="top-end">
+          <div id="user" class="user" hidden>
+            <span
+              id="user-picture"
+              class="user-picture"
+              aria-hidden="true"
+            ></span>
+            <span id="user-name" class="user-name"></span>
+          </div>
+          <button id="theme" type="button" class="theme">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <mask id="moon">
+                <rect width="24" height="24" fill="#fff" />
+                <circle class="theme-shade" cx="17" cy="7" r="7" fill="#000" />
+              </mask>
+              <circle
+                class="theme-disc"
+                cx="12"
+                cy="12"
+                r="9"
+                mask="url(#moon)"
+              />
+              <path
+                class="theme-rays"
+                d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"
+              />
+            </svg>
+          </button>
+        </div>
       </header>
 
       <p id="notice" class="notice" role="alert" hidden></p>
 
-      <div class="filters" role="group" aria-label="Show">
-        <button type="button" data-view="new" aria-pressed="true">
-          New request
-        </button>
-        <button type="button" data-view="list" aria-pressed="false">
-          Requests
-        </button>
-      </div>
+      <main id="new" class="compose">
+        <form id="form" class="panel" autocomplete="off" novalidate>
+          <ol class="progress">
+            <li><button type="button" data-step="1">Basics</button></li>
+            <li><button type="button" data-step="2">Plan</button></li>
+            <li><button type="button" data-step="3">Brief</button></li>
+          </ol>
 
-      <form id="form" class="card form" autocomplete="off" novalidate>
-        <div class="field wide">
-          <label for="campaign">Campaign name</label>
-          <input id="campaign" name="campaign" class="input" maxlength="120" />
-        </div>
+          <div class="steps">
+            <section class="step" aria-labelledby="title-1">
+              <h2 id="title-1" tabindex="-1">What's the campaign?</h2>
+              <div class="field">
+                <label for="campaign">Campaign name</label>
+                <input
+                  id="campaign"
+                  name="campaign"
+                  class="input"
+                  maxlength="120"
+                />
+              </div>
+              <div class="field">
+                <label for="requester">Your name</label>
+                <input
+                  id="requester"
+                  name="requester"
+                  class="input"
+                  maxlength="80"
+                  autocomplete="name"
+                />
+              </div>
+              <fieldset id="goal" class="field">
+                <legend>Goal</legend>
+                <div class="pills">
+                  <label
+                    ><input
+                      type="radio"
+                      name="goal"
+                      value="Brand awareness"
+                    /><span>Brand awareness</span></label
+                  >
+                  <label
+                    ><input
+                      type="radio"
+                      name="goal"
+                      value="Lead generation"
+                    /><span>Lead generation</span></label
+                  >
+                  <label
+                    ><input
+                      type="radio"
+                      name="goal"
+                      value="Product launch"
+                    /><span>Product launch</span></label
+                  >
+                  <label
+                    ><input
+                      type="radio"
+                      name="goal"
+                      value="Event promotion"
+                    /><span>Event promotion</span></label
+                  >
+                  <label
+                    ><input
+                      type="radio"
+                      name="goal"
+                      value="Customer retention"
+                    /><span>Customer retention</span></label
+                  >
+                </div>
+              </fieldset>
+              <div class="field">
+                <label for="audience">Target audience</label>
+                <input
+                  id="audience"
+                  name="audience"
+                  class="input"
+                  maxlength="200"
+                  placeholder="Such as IT managers at mid-size companies"
+                />
+              </div>
+            </section>
 
-        <div class="field">
-          <label for="requester">Your name</label>
-          <input
-            id="requester"
-            name="requester"
-            class="input"
-            maxlength="80"
-            autocomplete="name"
-          />
-        </div>
+            <section class="step" aria-labelledby="title-2">
+              <h2 id="title-2" tabindex="-1">Where, when and how much?</h2>
+              <fieldset id="channels" class="field">
+                <legend>Channels</legend>
+                <div class="pills">
+                  <label
+                    ><input
+                      type="checkbox"
+                      name="channels"
+                      value="Email"
+                    /><span>Email</span></label
+                  >
+                  <label
+                    ><input
+                      type="checkbox"
+                      name="channels"
+                      value="Social"
+                    /><span>Social</span></label
+                  >
+                  <label
+                    ><input
+                      type="checkbox"
+                      name="channels"
+                      value="Paid ads"
+                    /><span>Paid ads</span></label
+                  >
+                  <label
+                    ><input
+                      type="checkbox"
+                      name="channels"
+                      value="Website"
+                    /><span>Website</span></label
+                  >
+                  <label
+                    ><input
+                      type="checkbox"
+                      name="channels"
+                      value="Events"
+                    /><span>Events</span></label
+                  >
+                  <label
+                    ><input
+                      type="checkbox"
+                      name="channels"
+                      value="Print"
+                    /><span>Print</span></label
+                  >
+                </div>
+              </fieldset>
+              <div class="field">
+                <label for="budget">Budget (USD)</label>
+                <input
+                  id="budget"
+                  name="budget"
+                  class="input"
+                  inputmode="decimal"
+                  placeholder="5,000"
+                />
+              </div>
+              <div class="pair">
+                <div class="field">
+                  <span class="label">Launch date</span>
+                  <button id="launch" type="button" class="input date"></button>
+                </div>
+                <div class="field">
+                  <span class="label">End date <small>Optional</small></span>
+                  <button id="end" type="button" class="input date"></button>
+                </div>
+              </div>
+            </section>
 
-        <div class="field">
-          <label for="goal">Goal</label>
-          <select id="goal" name="goal" class="input">
-            <option value="">Choose a goal</option>
-            <option>Brand awareness</option>
-            <option>Lead generation</option>
-            <option>Product launch</option>
-            <option>Event promotion</option>
-            <option>Customer retention</option>
-          </select>
-        </div>
-
-        <div class="field wide">
-          <label for="audience">Target audience</label>
-          <input
-            id="audience"
-            name="audience"
-            class="input"
-            maxlength="200"
-            placeholder="Such as IT managers at mid-size companies"
-          />
-        </div>
-
-        <fieldset id="channels" class="field wide" tabindex="-1">
-          <legend>Channels</legend>
-          <div class="channels">
-            <label
-              ><input type="checkbox" name="channels" value="Email" /><span
-                >Email</span
-              ></label
-            >
-            <label
-              ><input type="checkbox" name="channels" value="Social" /><span
-                >Social</span
-              ></label
-            >
-            <label
-              ><input type="checkbox" name="channels" value="Paid ads" /><span
-                >Paid ads</span
-              ></label
-            >
-            <label
-              ><input type="checkbox" name="channels" value="Website" /><span
-                >Website</span
-              ></label
-            >
-            <label
-              ><input type="checkbox" name="channels" value="Events" /><span
-                >Events</span
-              ></label
-            >
-            <label
-              ><input type="checkbox" name="channels" value="Print" /><span
-                >Print</span
-              ></label
-            >
+            <section class="step" aria-labelledby="title-3">
+              <h2 id="title-3" tabindex="-1">What should it say?</h2>
+              <div class="field">
+                <label for="brief">Brief</label>
+                <textarea
+                  id="brief"
+                  name="brief"
+                  class="input"
+                  maxlength="4000"
+                  placeholder="The message, the offer and what success looks like"
+                ></textarea>
+              </div>
+              <div class="field">
+                <label for="link"
+                  >Link to materials <small>Optional</small></label
+                >
+                <input
+                  id="link"
+                  name="link"
+                  class="input"
+                  type="url"
+                  maxlength="1000"
+                  placeholder="https://"
+                />
+              </div>
+            </section>
           </div>
-        </fieldset>
 
-        <div class="field wide">
-          <label for="budget">Budget (USD)</label>
-          <input
-            id="budget"
-            name="budget"
-            class="input"
-            inputmode="decimal"
-            placeholder="5,000"
-          />
-        </div>
-
-        <div class="field">
-          <span id="launch-label" class="label">Launch date</span>
-          <button id="launch" type="button" class="input date"></button>
-        </div>
-
-        <div class="field">
-          <span id="end-label" class="label"
-            >End date <small>Optional</small></span
-          >
-          <button id="end" type="button" class="input date"></button>
-        </div>
-
-        <div class="field wide">
-          <label for="brief">Brief</label>
-          <textarea
-            id="brief"
-            name="brief"
-            class="input"
-            maxlength="4000"
-            placeholder="The message, the offer and what success looks like"
-          ></textarea>
-        </div>
-
-        <div class="field wide">
-          <label for="link">Link to materials <small>Optional</small></label>
-          <input
-            id="link"
-            name="link"
-            class="input"
-            type="url"
-            maxlength="1000"
-            placeholder="https://"
-          />
-        </div>
-
-        <div class="form-actions wide">
           <p id="save-error" class="error-line" role="alert"></p>
-          <button id="submit" type="submit" class="button primary" disabled>
-            Submit request
-          </button>
-        </div>
-      </form>
+          <div class="actions">
+            <button id="back" type="button" class="button">Back</button>
+            <button id="next" type="submit" class="button primary"></button>
+          </div>
+        </form>
 
-      <section id="sent" class="card sent" tabindex="-1" hidden>
-        <div class="sent-mark" aria-hidden="true">
-          <svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>
-        </div>
-        <h2>Request submitted</h2>
-        <p id="sent-name"></p>
-        <div class="sent-actions">
-          <button id="again" type="button" class="button">New request</button>
-          <button id="view" type="button" class="button">View requests</button>
-        </div>
-      </section>
+        <section id="sent" class="panel sent" hidden>
+          <h2 id="sent-title" tabindex="-1">Request submitted</h2>
+          <p>Its status shows under Requests.</p>
+          <div class="sent-actions">
+            <button id="view" type="button" class="button primary">
+              View requests
+            </button>
+            <button id="again" type="button" class="button">New request</button>
+          </div>
+        </section>
 
-      <section id="requests" class="card" aria-label="Requests" hidden>
+        <aside id="card" class="poster" aria-label="Summary">
+          <div class="poster-top">
+            <span id="card-goal"></span>
+            <svg class="ring" viewBox="0 0 40 40" aria-hidden="true">
+              <circle cx="20" cy="20" r="17" />
+              <circle
+                id="ring"
+                class="ring-fill"
+                cx="20"
+                cy="20"
+                r="17"
+                pathLength="1"
+              />
+              <path
+                class="ring-check"
+                d="M13 20.5l5 5 9.5-10.5"
+                pathLength="1"
+              />
+            </svg>
+          </div>
+          <p id="card-name" class="poster-name"></p>
+          <p id="card-audience" class="poster-audience"></p>
+          <div id="card-channels" class="poster-channels"></div>
+          <div class="poster-foot">
+            <p id="card-budget" class="poster-budget"></p>
+            <p id="card-dates"></p>
+          </div>
+        </aside>
+      </main>
+
+      <main id="requests" class="requests" hidden>
+        <h2 class="requests-title">Requests</h2>
         <ul id="list" class="list"></ul>
         <p id="empty" class="list-empty">Loading…</p>
-      </section>
-    </main>
+      </main>
+    </div>
 
     <script src="../shared/popover.js"></script>
     <script src="../shared/date-picker.js"></script>

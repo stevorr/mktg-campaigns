@@ -34,6 +34,11 @@ groups or apps, and add the approvals app.
 
 The intake app never sets those fields. A request with no `status` is pending.
 
+## Who is asking
+
+The intake app shows the signed-in user and fills in their name, from
+`stackboard.user`. On an external link there is no user, so it shows none.
+
 ## Who sees which requests
 
 On its own, the intake app lists every request to everyone who can open it. To
