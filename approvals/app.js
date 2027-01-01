@@ -1,6 +1,6 @@
-// The ID of the intake app's table, such as "tblLdijpXQu". It's in the table's
+// The ID of the intake app's table, starting with tbl. It's in the table's
 // address on the Tables page. It has to be written here: that links this app.
-const tableId = "";
+const tableId = "tblZn5Rsamw";
 
 const $ = (id) => document.getElementById(id);
 const list = $("list");
