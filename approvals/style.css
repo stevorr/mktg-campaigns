@@ -1,100 +1,228 @@
-.approvals {
-  max-width: 760px;
-}
-
-.requests {
+.desk {
   display: grid;
-  gap: 16px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
+  grid-template-columns: 360px minmax(0, 1fr);
+  align-items: start;
+  gap: 24px;
 }
 
-.requests:empty {
+/* The list */
+
+/* Stays beside a long request, scrolling on its own when it's long itself. */
+.queue {
+  position: sticky;
+  top: 24px;
+  display: flex;
+  flex-direction: column;
+  max-height: calc(100vh - 48px);
+}
+
+.total {
+  font-family: var(--display);
+  font-size: 40px;
+  font-weight: 600;
+  line-height: 48px;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+}
+
+.summary {
+  margin-bottom: 20px;
+  color: var(--muted);
+}
+
+/* Its scrollbar goes in the gap, and the gap is always kept for it. */
+.list {
+  display: grid;
+  align-content: start;
+  gap: 8px;
+  min-height: 0;
+  margin: 0 -16px 0 -4px;
+  padding: 4px 5px 4px 4px;
+  overflow-y: auto;
+  list-style: none;
+  scrollbar-gutter: stable;
+  scrollbar-width: thin;
+}
+
+.entry {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 2px 16px;
+  width: 100%;
+  padding: 16px 20px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--card);
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 20px;
+  text-align: left;
+  overflow-wrap: anywhere;
+  transition:
+    background 0.2s,
+    border-color 0.2s,
+    box-shadow 0.2s;
+}
+
+.entry:hover {
+  border-color: var(--faint);
+}
+
+.entry strong {
+  grid-column: 1 / -1;
+  color: var(--text);
+  font-family: var(--display);
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 24px;
+  letter-spacing: -0.01em;
+}
+
+.entry-budget {
+  color: var(--text);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.entry .late {
+  color: var(--danger);
+}
+
+/* The request */
+
+.detail {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+}
+
+.detail.enter > * {
+  animation: rise 0.5s var(--ease) both;
+}
+
+.detail.enter > .about {
+  animation-delay: 0.06s;
+}
+
+.back {
   display: none;
 }
 
-.request {
-  min-width: 0;
-  padding: 20px;
+.detail .poster {
+  position: static;
+  min-height: 0;
+  padding: 32px;
+}
+
+.poster-name:focus {
+  outline: none;
+}
+
+.detail .poster-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 4px 16px;
+  margin-top: 12px;
+}
+
+.detail .poster-budget {
+  font-size: 40px;
+  line-height: 48px;
+}
+
+.poster-dates {
+  padding-bottom: 6px;
+}
+
+[data-status="approved"] .ring-fill,
+[data-status="declined"] .ring-fill {
+  stroke-dashoffset: 0;
+}
+
+.ring-mark {
+  stroke-dasharray: 1;
+  opacity: 0;
+}
+
+[data-status="approved"] .ring-mark,
+[data-status="declined"] .ring-mark {
+  opacity: 1;
+}
+
+.decided .poster {
+  animation: lift 0.7s var(--ease);
+}
+
+.decided .ring-fill,
+.decided .ring-mark {
+  animation: draw 0.5s var(--ease) both;
+}
+
+.decided .ring-mark {
+  animation-delay: 0.25s;
+}
+
+.about-body {
+  padding: 32px;
   overflow-wrap: anywhere;
 }
 
-.request-head {
-  display: flex;
-  justify-content: space-between;
-  gap: 16px;
-}
-
-.request-head > div {
-  min-width: 0;
-}
-
-.request-by {
+.by {
+  margin-bottom: 12px;
   color: var(--muted);
   font-size: 14px;
 }
 
-.request-budget {
-  font-size: 17px;
-  font-weight: 600;
-  line-height: 24px;
-  font-variant-numeric: tabular-nums;
-  white-space: nowrap;
-}
-
-.facts {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 12px 16px;
-  margin: 16px 0;
-}
-
-.facts dt {
-  color: var(--muted);
-  font-size: 13px;
-  line-height: 20px;
-}
-
-.facts dd {
-  margin: 0;
-}
-
-.late {
-  color: var(--danger);
-}
-
 .brief {
+  font-size: 16px;
+  line-height: 26px;
   white-space: pre-wrap;
 }
 
 .materials {
   display: inline-block;
-  margin-top: 8px;
-  color: var(--accent);
-}
-
-.request-foot {
   margin-top: 16px;
-  padding-top: 16px;
+  color: var(--accent);
+  font-weight: 500;
+  text-underline-offset: 3px;
+}
+
+.reason {
+  margin-top: 24px;
+  padding: 12px 16px;
+  border-radius: 12px;
+  background: var(--tone-soft);
+  white-space: pre-wrap;
+}
+
+/* In reach however long the brief is. */
+.decide {
+  position: sticky;
+  bottom: 0;
+  padding: 16px 32px;
   border-top: 1px solid var(--border);
+  border-radius: 0 0 20px 20px;
+  background: var(--card);
 }
 
-.request-foot .error-line {
-  margin-bottom: 8px;
+.decide > .error-line {
+  margin-bottom: 12px;
 }
 
-.request-foot label {
+.decide label {
   display: block;
-  margin-bottom: 6px;
+  margin-bottom: 8px;
   font-size: 14px;
   font-weight: 500;
   line-height: 20px;
 }
 
-.request-foot textarea.input {
-  min-height: 80px;
-  margin-bottom: 12px;
+.decide .input {
+  min-height: 96px;
+  margin-bottom: 16px;
 }
 
 .actions {
@@ -103,35 +231,95 @@
   gap: 8px;
 }
 
-.decision {
+.outcome {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 16px;
 }
 
-.decision strong {
-  color: var(--accent);
-  font-weight: 600;
-}
-
-.decision .declined {
-  color: var(--danger);
-}
-
-.decision-note {
+.outcome p {
   color: var(--muted);
-  white-space: pre-wrap;
 }
 
-.empty {
-  padding: 48px 16px;
-  color: var(--muted);
-  text-align: center;
+.outcome .status {
+  display: inline-block;
+  margin-right: 6px;
 }
 
-@media (max-width: 560px) {
-  .request {
-    padding: 16px;
+.decided .status {
+  animation: pop 0.4s cubic-bezier(0.2, 1.4, 0.4, 1);
+}
+
+@keyframes draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+
+/* One at a time: the list, or the request opened from it. */
+@media (max-width: 860px) {
+  .desk {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .queue {
+    position: static;
+    max-height: none;
+  }
+
+  .list {
+    margin: 0;
+    padding: 0;
+    overflow: visible;
+  }
+
+  .desk[data-opened="true"] .queue,
+  .desk[data-opened="false"] .detail {
+    display: none;
+  }
+
+  .back {
+    display: block;
+    justify-self: start;
+    height: 40px;
+    padding: 0 16px;
+  }
+}
+
+@media (min-width: 861px) {
+  .entry[aria-current="true"] {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 1px var(--accent);
+  }
+}
+
+@media (max-width: 640px) {
+  .detail .poster,
+  .about-body {
+    padding: 20px;
+  }
+
+  .detail .poster-name {
+    font-size: 28px;
+    line-height: 32px;
+  }
+
+  .detail .poster-top {
+    margin-bottom: 20px;
+  }
+
+  .detail .poster-budget {
+    font-size: 32px;
+    line-height: 40px;
+  }
+
+  .decide {
+    padding: 16px 20px;
+  }
+
+  .decide .actions .button {
+    flex: 1;
+    padding: 0 12px;
   }
 }

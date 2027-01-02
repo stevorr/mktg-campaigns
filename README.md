@@ -11,7 +11,7 @@ no build step.
 The intake app makes the table, `campaign-requests`, with
 `stackboard.create()`. The approvals app opens the same table by its ID, with
 `stackboard.table()`, and new requests show up in it live. [`shared/`](shared)
-holds the styles, the calendar and the code both apps use.
+holds the look, the light and dark switch, the calendar and the code both apps use.
 
 ## Setting it up
 
@@ -22,7 +22,7 @@ holds the styles, the calendar and the code both apps use.
    approvals app's settings, under Variables, add `CAMPAIGN_TABLE` with the ID as
    its value. Make it Public, and turn off "Allow app users to override".
 4. Open the approvals app. It says it doesn't have access yet.
-5. On the table's page, under Share, Linked apps, give the approvals app Can
+5. On the table's page, under Share, Apps, give the approvals app Can
    edit.
 6. Share the approvals app only with the users who approve requests.
 
@@ -44,5 +44,5 @@ The intake app shows the signed-in user and fills in their name, from
 
 On its own, the intake app lists every request to everyone who can open it. To
 show users only their own, go to the table's page and turn on Row-level
-security for the intake app, under Share, Linked apps, with Own rows (Pro plan
+security for the intake app, under Share, Apps, with Own rows (Pro plan
 and up). Leave it off for the approvals app, which needs them all.
