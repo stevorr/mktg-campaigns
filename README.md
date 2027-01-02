@@ -18,8 +18,9 @@ holds the styles, the calendar and the code both apps use.
 1. Push this repository and add two apps from it, one for each entry file. Have
    both follow the latest commit.
 2. Open the intake app. It makes the table.
-3. Open the table on the Tables page, copy its ID from the address and set
-   `tableId` to it at the top of `approvals/app.js`. Push.
+3. Open the table on the Tables page and copy its ID from the address. In the
+   approvals app's settings, under Variables, add `CAMPAIGN_TABLE` with the ID as
+   its value. Make it Public, and turn off "Allow app users to override".
 4. Open the approvals app. It says it doesn't have access yet.
 5. On the table's page, under Share, Linked apps, give the approvals app Can
    edit.

@@ -1,6 +1,6 @@
-// The ID of the intake app's table, starting with tbl. It's in the table's
-// address on the Tables page. It has to be written here: that links this app.
-const tableId = "tblZn5Rsamw";
+// The ID of the intake app's table, from this app's CAMPAIGN_TABLE variable in
+// Stackboard. Stackboard fills it in when the app runs, and links the table.
+const tableId = "%CAMPAIGN_TABLE%";
 
 const $ = (id) => document.getElementById(id);
 const list = $("list");
@@ -334,9 +334,9 @@ render();
 if (!window.stackboard) {
   $("summary").textContent = "";
   showNotice("Open this app in Stackboard to see requests.");
-} else if (!tableId) {
+} else if (!tableId.startsWith("tbl")) {
   $("summary").textContent = "";
-  showNotice("Add the table's ID to approvals/app.js.");
+  showNotice("Set this app's CAMPAIGN_TABLE variable to the table's ID.");
 } else {
   start();
 }
